@@ -1,5 +1,6 @@
 | Date | Change |
 |------|--------|
+| [2026-11-13](https://github.com/wbniv/indri.studio/commit/ac3ebed) | Record Erawan terms publication and plan index |
 | [2026-11-12](https://github.com/wbniv/indri.studio/commit/85b49c9) | Record Erawan selector release and verification |
 | [2026-10-31](https://github.com/wbniv/indri.studio/commit/60a01a2) | Record debug-bridge page verification; index the plan; mark done |
 | [2026-10-30](https://github.com/wbniv/indri.studio/commit/cbf89de) | Index bsnes-jg-wasm page layout plan |
@@ -24,6 +25,11 @@
 | [2026-06-26](https://github.com/wbniv/indri.studio/commit/49f6b36) | docs: add plan index (docs/plans/README.md) |
 
 <!--history-meta v1
+ac3ebed	author	Will Norris
+ac3ebed	added	3
+ac3ebed	deleted	1
+ac3ebed	files	1
+ac3ebed	body	AI-Tool: Codex 0.167.2\nAI-Model: gpt-6-astra\nAI-Reasoning-Effort: medium\nAI-Session: 01a1ced0-6eca-73b1-ac33-57470b82b605
 85b49c9	author	Will Norris
 85b49c9	added	2
 85b49c9	deleted	1

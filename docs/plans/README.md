@@ -96,3 +96,5 @@ rows on commit.*
 - **Commit(s)** = the full `git log --follow` set per plan, oldest → newest.
 - **Summaries / categories** auto-generated from each plan's TL;DR (Sonnet, medium effort) — refine as needed.
 - **Generated** 2026-06-26 for 65 plan(s); rows added by hand 2026-06-27 (66), 2026-06-30 (67), 2026-07-27 (68), 2026-10-05 (69), 2026-10-09 (71), 2026-10-17 (72 total), 2026-10-29 (73 total), 2026-10-31 (74 total), 2026-11-12 (75 total), 2026-11-13 (76 total).
+
+| [Erawan connectivity and page order](2026-12-05-erawan-connectivity.md) | Put connectivity second, the wizard third, and refresh the printable connectivity overview. | [`47386b7`](https://github.com/wbniv/indri.studio/commit/47386b7) | Docs |
