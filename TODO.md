@@ -39,6 +39,8 @@ _Nothing parked._
 
 ## Done
 
+- [x] 2026-12-05 — Closed the Erawan connectivity validation follow-up: 662 tests and 218 subtests passed, 14 skipped; CLI help passed. [Results](docs/plans/2026-12-05-erawan-connectivity.md).
+
 - [x] 2026-12-05 — Erawan connectivity and wizard before examples; explicit protocol rows and current two-page A4. [Review](docs/plans/2026-12-05-erawan-connectivity.md).
 
 - [x] Added Erawan Terms of Service and Home/Privacy links. [plan](docs/plans/2026-11-13-erawan-terms.md)
@@ -112,7 +114,6 @@ _Auto-added from plan "Out of scope"/"Deferred" sections at commit time. Triage 
 - [ ] **(triage)** **`task sync-docs` is broken** — its manifest references the deleted `wt/321-snes-hwref` branch (from the worktree consolidation). Re-syncing all docs is blocked until the manifest points the consolidated docs at `main`. Tracked in TODO. — _from [2026-06-25-mermaid-diagram-label-clipping.md](docs/plans/2026-06-25-mermaid-diagram-label-clipping.md)_  <!-- fp:e0d0a53b699fdd36 -->
 - [ ] **(triage)** **Astro 7 / Sätteri migration** — `docs/plans/2026-06-25-astro-7-migration.md`. Its verbatim raw-HTML handling would let inline SVG survive uncorrupted, making the build-done integration **removable** (simpler). Verify the verbatim claim during the migration before deleting the integration. — _from [2026-06-25-mermaid-diagram-label-clipping.md](docs/plans/2026-06-25-mermaid-diagram-label-clipping.md)_  <!-- fp:f237de8d600fbf21 -->
 - [ ] **(triage)** **Dev mode** — the integration runs on `astro build` only, so `astro dev` shows an empty diagram box (production is correct). Acceptable; revisit if dev preview of diagrams is needed (a tiny client-side DOMParser hydrator would cover dev). — _from [2026-06-25-mermaid-diagram-label-clipping.md](docs/plans/2026-06-25-mermaid-diagram-label-clipping.md)_  <!-- fp:a2fb0927155a7f7c -->
-- [verify] **2026-12-05-erawan-connectivity** — Verification section present but no PASS recorded — run + record the steps. _from [2026-12-05-erawan-connectivity.md](docs/plans/2026-12-05-erawan-connectivity.md)_  <!-- fp:a697c4d4b85ed154 -->
 <!-- END auto-captured-deferrals -->
 
 - [x] Implement Erawan v5 terminal replay, commands, input diagrams, scale-to-fit layouts, transcript and full-terminal view. [Plan](https://github.com/wbniv/erawan/blob/main/docs/plans/2026-11-14-erawan-landing-page-visual-plan-v5.md).
