@@ -82,6 +82,9 @@ const matrix = [
 	["SMB, WebDAV & FTP", "Yes", "Yes", "Configured rclone routes; backend evidence varies"],
 	["Running Docker containers", "Yes", "Yes", "Filesystem accessible from this host"],
 	["Google Drive", "Yes", "Yes", "To: a dedicated folder in My Drive (drive.file access); shared drives not yet measured"],
+	["Android phone over USB", "Yes", "No", "Read-only source, hashed on the phone; needs USB debugging"],
+	["Android phone over Wi‑Fi (KDE Connect)", "Yes", "No", "Read-only source; no developer options, no cable; needs the KDE Connect app"],
+	["Android phone, Share → Quick Share", "Yes", "No", "The phone sends to Erawan, which stages, checks and files; needs a separate helper, and files over about 30 s need one that sends keep‑alives"],
 	["Other rclone remotes", "Check", "Check", "Backend-specific validation needed"],
 	["Linux SSH peer (rsync)", "No", "Yes", "Requires a local source"],
 ] as const;
@@ -212,7 +215,7 @@ const routes = [
 					))}
 				</tbody>
 			</table>
-			<p class="e-fine">* Local destinations: below a non-root mount. Routes are not an exhaustive tested-pair list.</p>
+			<p class="e-fine">* Local destinations: below a non-root mount, unless you opt in to the system disk with <code>--allow-root-dest</code>. Routes are not an exhaustive tested-pair list.</p>
 			<p class="e-legend"><span aria-hidden="true">✓</span> supported · Planned = not yet · <span aria-hidden="true">?</span> Check = validate your remote first · <span aria-hidden="true">—</span> not supported</p>
 			<details class="e-endpoint-details">
 				<summary><span class="e-show">Show endpoint details ↓</span><span class="e-hide">Hide endpoint details ↑</span></summary>
@@ -288,7 +291,7 @@ const routes = [
 
 		<section class="e-cta" aria-labelledby="e-cta-title">
 			<h2 id="e-cta-title">Choose your first job.</h2>
-			<p>Set up from source on Linux, then open <code>erawan wizard</code>. There is no public download yet; the <a href={repo} rel="noopener">source repository</a> is private for now.</p>
+			<p>Set up from source on Linux, then open <code>erawan wizard</code>. There is no packaged download yet; the <a href={repo} rel="noopener">source repository</a> is public, under the MIT licence.</p>
 			<p class="e-actions">
 				<a class="e-btn e-btn-primary" href={quickStart}>Read Quick Start</a>
 				<a class="e-btn e-btn-light" href={a4} download>A4 overview · two pages</a>
