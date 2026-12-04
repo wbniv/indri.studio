@@ -79,12 +79,17 @@ const matrix = [
 	["Local folders & mounted disks", "Yes", "Yes*", "Includes mounted USB drives and shares"],
 	["SFTP servers (over SSH)", "Yes", "Yes", "One configured SFTP server to another"],
 	["Cloudflare R2 & Amazon S3", "Yes", "Yes", "To: a dedicated prefix inside a bucket"],
-	["SMB, WebDAV & FTP", "Yes", "Yes", "Configured rclone routes; backend evidence varies"],
+	["SMB / CIFS shares", "Yes", "Yes", "Configure an rclone SMB remote with a share and a directory below it"],
+	["WebDAV", "Yes", "Yes", "Configured rclone WebDAV remote; backend evidence varies"],
+	["FTP", "Yes", "Yes", "Configured rclone FTP remote; use full-content verification because FTP supplies no backend checksums"],
 	["Running Docker containers", "Yes", "Yes", "Filesystem accessible from this host"],
 	["Google Drive", "Yes", "Yes", "To: a dedicated folder in My Drive (drive.file access); shared drives not yet measured"],
-	["Android phone over USB", "Yes", "No", "Read-only source, hashed on the phone; needs USB debugging"],
+	["Android phone over USB (ADB)", "Yes", "No", "Read-only source, hashed on the phone; needs USB debugging"],
 	["Android phone over Wi‑Fi (KDE Connect)", "Yes", "No", "Read-only source; no developer options, no cable; needs the KDE Connect app"],
 	["Android phone, Share → Quick Share", "Yes", "No", "The phone sends to Erawan, which stages, checks and files; needs a separate helper, and files over about 30 s need one that sends keep‑alives"],
+	["Android phone over Wi‑Fi (Termux / SFTP)", "Yes", "Check", "Configure an rclone SFTP remote to Termux; reading is documented, and writing needs validation of the phone’s permissions and storage"],
+	["Android phone over USB (MTP)", "No", "No", "MTP file transfer is not supported yet; use USB debugging (ADB), KDE Connect or Quick Share"],
+	["Android phone over Wi‑Fi (ADB)", "No", "No", "Wireless ADB is not supported; use KDE Connect or a configured Termux SFTP remote"],
 	["Other rclone remotes", "Check", "Check", "Backend-specific validation needed"],
 	["Linux SSH peer (rsync)", "No", "Yes", "Requires a local source"],
 ] as const;
@@ -138,6 +143,77 @@ const routes = [
 				/>
 				<figcaption>Actual gradient detail · illustrative demo data · <a href={`${quickStart}#backup`}>See the full view →</a></figcaption>
 			</figure>
+		</section>
+
+		<section class="e-matrix" aria-labelledby="e-matrix-title">
+			<h2 id="e-matrix-title">Backup connectivity</h2>
+			<p class="e-sub">Source and destination support, with the important distinctions visible. Other workflows have different coverage.</p>
+			<table>
+				<thead>
+					<tr><th scope="col">Endpoint type</th><th scope="col">From</th><th scope="col">To</th></tr>
+				</thead>
+				<tbody>
+					{matrix.map(([type, from, to]) => (
+						<tr>
+							<th scope="row">{type}</th>
+							<td><ErawanCap value={from} /></td>
+							<td><ErawanCap value={to} /></td>
+						</tr>
+					))}
+				</tbody>
+			</table>
+			<p class="e-fine">* Local destinations: below a non-root mount, unless you opt in to the system disk with <code>--allow-root-dest</code>. USB (ADB), KDE Connect and Quick Share phone sources require a local destination. Routes are not an exhaustive tested-pair list.</p>
+			<p class="e-legend"><span aria-hidden="true">✓</span> supported · Planned = not yet · <span aria-hidden="true">?</span> Check = validate your remote first · <span aria-hidden="true">—</span> not supported</p>
+			<details class="e-endpoint-details">
+				<summary><span class="e-show">Show endpoint details ↓</span><span class="e-hide">Hide endpoint details ↑</span></summary>
+				<dl>
+					{matrix.map(([type, , , detail]) => (
+						<div><dt>{type}</dt><dd>{detail}</dd></div>
+					))}
+				</dl>
+				<p>SFTP → SFTP uses two configured rclone remotes. <code>ssh://</code> selects the separate rsync route, which needs a local source. <a href={`${quickStart}#backup`}>Endpoint guide →</a></p>
+			</details>
+		</section>
+
+		<section class="e-wizard" aria-labelledby="e-visual-title">
+			<div class="e-split">
+				<div>
+					<p class="e-kicker">Visual</p>
+					<h2 id="e-visual-title">Start in the wizard.</h2>
+					<p>Choose a task, your locations, and options. Review the next action before changing files.</p>
+					<ul class="e-plain">
+						<li>Backup / consolidation → review printed commands</li>
+						<li>Duplicates → scan and review groups</li>
+					</ul>
+				</div>
+				<figure>
+					<img
+						src="/apps/erawan/wizard-choices.svg"
+						width="358"
+						height="140"
+						loading="lazy"
+						alt="Erawan wizard, Choose a task: Back up one source (highlighted), Compare and consolidate directories, Find duplicate files."
+					/>
+					<figcaption>Current task menu · actual renderer</figcaption>
+				</figure>
+			</div>
+			<table class="e-routes">
+				<caption>The routes lead to different next actions. Review the local result before you apply.</caption>
+				<thead>
+					<tr><th scope="col">Route</th><th scope="col">Choose</th><th scope="col">Review</th><th scope="col">Act</th><th scope="col">Result</th></tr>
+				</thead>
+				<tbody>
+					{routes.map((r) => (
+						<tr>
+							<th scope="row">{r.name}</th>
+							<td data-label="Choose">{r.choose}</td>
+							<td data-label="Review">{r.review}</td>
+							<td data-label="Act">{r.act}</td>
+							<td data-label="Result">{r.result}</td>
+						</tr>
+					))}
+				</tbody>
+			</table>
 		</section>
 
 		<nav class="e-pick" aria-label="Choose your workflow">
@@ -196,77 +272,6 @@ const routes = [
 				</article>
 			))}
 			<p class="e-fine">Illustrative scenarios with fictional files, not application screens. File operations happen in the local application, never in the browser.</p>
-		</section>
-
-		<section class="e-matrix" aria-labelledby="e-matrix-title">
-			<h2 id="e-matrix-title">Backup connectivity</h2>
-			<p class="e-sub">Source and destination support, with the important distinctions visible. Other workflows have different coverage.</p>
-			<table>
-				<thead>
-					<tr><th scope="col">Endpoint type</th><th scope="col">From</th><th scope="col">To</th></tr>
-				</thead>
-				<tbody>
-					{matrix.map(([type, from, to]) => (
-						<tr>
-							<th scope="row">{type}</th>
-							<td><ErawanCap value={from} /></td>
-							<td><ErawanCap value={to} /></td>
-						</tr>
-					))}
-				</tbody>
-			</table>
-			<p class="e-fine">* Local destinations: below a non-root mount, unless you opt in to the system disk with <code>--allow-root-dest</code>. Routes are not an exhaustive tested-pair list.</p>
-			<p class="e-legend"><span aria-hidden="true">✓</span> supported · Planned = not yet · <span aria-hidden="true">?</span> Check = validate your remote first · <span aria-hidden="true">—</span> not supported</p>
-			<details class="e-endpoint-details">
-				<summary><span class="e-show">Show endpoint details ↓</span><span class="e-hide">Hide endpoint details ↑</span></summary>
-				<dl>
-					{matrix.map(([type, , , detail]) => (
-						<div><dt>{type}</dt><dd>{detail}</dd></div>
-					))}
-				</dl>
-				<p>SFTP → SFTP uses two configured rclone remotes. <code>ssh://</code> selects the separate rsync route, which needs a local source. <a href={`${quickStart}#backup`}>Endpoint guide →</a></p>
-			</details>
-		</section>
-
-		<section class="e-wizard" aria-labelledby="e-visual-title">
-			<div class="e-split">
-				<div>
-					<p class="e-kicker">Visual</p>
-					<h2 id="e-visual-title">Start in the wizard.</h2>
-					<p>Choose a task, your locations, and options. Review the next action before changing files.</p>
-					<ul class="e-plain">
-						<li>Backup / consolidation → review printed commands</li>
-						<li>Duplicates → scan and review groups</li>
-					</ul>
-				</div>
-				<figure>
-					<img
-						src="/apps/erawan/wizard-choices.svg"
-						width="358"
-						height="140"
-						loading="lazy"
-						alt="Erawan wizard, Choose a task: Back up one source (highlighted), Compare and consolidate directories, Find duplicate files."
-					/>
-					<figcaption>Current task menu · actual renderer</figcaption>
-				</figure>
-			</div>
-			<table class="e-routes">
-				<caption>The routes lead to different next actions. Review the local result before you apply.</caption>
-				<thead>
-					<tr><th scope="col">Route</th><th scope="col">Choose</th><th scope="col">Review</th><th scope="col">Act</th><th scope="col">Result</th></tr>
-				</thead>
-				<tbody>
-					{routes.map((r) => (
-						<tr>
-							<th scope="row">{r.name}</th>
-							<td data-label="Choose">{r.choose}</td>
-							<td data-label="Review">{r.review}</td>
-							<td data-label="Act">{r.act}</td>
-							<td data-label="Result">{r.result}</td>
-						</tr>
-					))}
-				</tbody>
-			</table>
 		</section>
 
 		<section class="e-split e-split-flip" aria-labelledby="e-verified-title">

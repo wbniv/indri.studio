@@ -39,6 +39,8 @@ _Nothing parked._
 
 ## Done
 
+- [x] 2026-12-05 — Erawan connectivity and wizard before examples; explicit protocol rows and current two-page A4. [Review](docs/plans/2026-12-05-erawan-connectivity.md).
+
 - [x] Added Erawan Terms of Service and Home/Privacy links. [plan](docs/plans/2026-11-13-erawan-terms.md)
 
 - [x] Locked final Erawan background settings and removed preview controls. [plan](docs/plans/2026-11-12-erawan-background-selector.md#2026-11-13--final-settings)
