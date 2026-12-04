@@ -1,0 +1,11 @@
+| Date | Change |
+|------|--------|
+| [2026-12-05](https://github.com/wbniv/indri.studio/commit/47386b7) | Put Erawan connectivity second and refresh the A4 overview |
+
+<!--history-meta v1
+47386b7	author	Will Norris
+47386b7	added	11
+47386b7	deleted	0
+47386b7	files	1
+47386b7	body	Move the wizard directly below connectivity and before the examples. Separate protocol rows, document phone transport limits, and publish the current two-page overview.\n\nAI-Tool: Codex CLI 0.174.0\nAI-Model: gpt-6.1-sol\nAI-Reasoning-Effort: medium
+-->
